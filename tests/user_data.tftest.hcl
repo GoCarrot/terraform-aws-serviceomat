@@ -72,3 +72,12 @@ run "boot_scripts" {
     error_message = "Expected\n${trimspace(file("${path.module}/tests/expected_user_data/sidekiq_per_core.yml"))}\ngot\n${trimspace(base64decode(aws_launch_template.template.user_data))}\n"
   }
 }
+
+run "volume_size_as_is" {
+  command = plan
+
+  assert {
+    condition     = [for m in aws_launch_template.template.block_device_mappings : [for e in m.ebs : e.volume_size]] == [[2]]
+    error_message = "Expected the root volume to be var.volume_size (2), got ${jsonencode([for m in aws_launch_template.template.block_device_mappings : [for e in m.ebs : e.volume_size]])}"
+  }
+}
