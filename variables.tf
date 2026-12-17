@@ -96,7 +96,7 @@ variable "instance_security_group_ids" {
 
 variable "volume_size" {
   type        = number
-  description = "The size of the root volume for service instances in GiB. If this is smaller than the size of the root volume for the AMI, will be increased to the size of the root volume for the AMI."
+  description = "The size of the root volume for service instances in GiB, used as-is. Must be at least the root volume size of any AMI launched from this template, including AMIs deployed later."
 }
 
 variable "detailed_instance_monitoring" {

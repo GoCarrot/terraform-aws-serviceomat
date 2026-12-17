@@ -1,3 +1,9 @@
+## 0.5.7
+
+BUG FIXES:
+
+* `volume_size` description now says the value is used as-is and must be at least the AMI's root volume size.
+
 ## 0.5.6
 
 ENHANCEMENTS:
